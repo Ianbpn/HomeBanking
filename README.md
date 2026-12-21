@@ -56,10 +56,11 @@ C# · ASP.NET Core 8 (Web API + Razor Pages) · Entity Framework Core 8 · SQL S
    git clone https://github.com/Ianbpn/HomeBanking.git
    cd HomeBanking
    ```
-2. En `appsettings.json`, cambiá la cadena de conexión `MyDbConnection` para que apunte a tu SQL Server. Con LocalDB, por ejemplo:
+2. Por defecto, `appsettings.json` usa **SQL Server LocalDB** (viene con Visual Studio):
    ```json
    "MyDbConnection": "Server=(localdb)\\MSSQLLocalDB;Database=HomeBankingDB;Trusted_Connection=True;TrustServerCertificate=true"
    ```
+   Si usás otra instancia de SQL Server, cambiá `Server=` por la tuya.
 3. Creá la base con las migraciones:
    ```bash
    dotnet tool install --global dotnet-ef
