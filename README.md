@@ -81,6 +81,16 @@ docker build -t homebanking .
 docker run -p 8080:8080 -e ConnectionStrings__MyDbConnection="<tu cadena de conexión>" homebanking
 ```
 
+## Pruebas
+
+Las reglas de transferencias y préstamos tienen pruebas unitarias con **xUnit** en `HomeBanking.Tests/`. Usan repositorios falsos en memoria, así que no hace falta SQL Server:
+
+```bash
+dotnet test
+```
+
+GitHub Actions compila el proyecto y corre las pruebas en cada push y pull request.
+
 ## Autor
 
 **Ian Pereyra Noreiko** · [GitHub](https://github.com/Ianbpn) · [LinkedIn](https://www.linkedin.com/in/ian-pereyra-noreiko/)
