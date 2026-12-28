@@ -15,6 +15,14 @@
     <None Remove="MVC\**" />
   </ItemGroup>
 
+  <!-- Las pruebas son otro proyecto: no se compilan dentro de la API -->
+  <ItemGroup>
+    <Compile Remove="HomeBanking.Tests\**" />
+    <Content Remove="HomeBanking.Tests\**" />
+    <EmbeddedResource Remove="HomeBanking.Tests\**" />
+    <None Remove="HomeBanking.Tests\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.5" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.5" />
