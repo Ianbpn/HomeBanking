@@ -86,10 +86,14 @@ namespace HomeBanking.Tests
             AssertRejected(NewRequest(amount: 350001), "El monto requerido excede el limite permitido para este prestamo", 403);
         }
 
-        [Fact]
-        public void No_se_puede_pedir_una_cantidad_de_cuotas_no_permitida()
+        // "1" y "2" aparecen dentro del texto "3,6,12,24", pero no son opciones válidas
+        [Theory]
+        [InlineData("48")]
+        [InlineData("1")]
+        [InlineData("2")]
+        public void No_se_puede_pedir_una_cantidad_de_cuotas_no_permitida(string payments)
         {
-            AssertRejected(NewRequest(payments: "48"), "Este prestamo no soporta esta cantidad de cuotas", 403);
+            AssertRejected(NewRequest(payments: payments), "Este prestamo no soporta esta cantidad de cuotas", 403);
         }
 
         [Fact]

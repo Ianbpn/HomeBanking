@@ -122,7 +122,7 @@ namespace HomeBanking.Services.Implementations
             {
                 var compareTo = _loanRepository.GetLoanById(loanApplicationDTO.LoanId);
                 //Verifico que el prestamo permita la cantidad de cuotas
-                if (!compareTo.Paymnets.Contains(loanApplicationDTO.Payments))
+                if (!compareTo.Paymnets.Split(',').Contains(loanApplicationDTO.Payments))
                 {
                     throw new CustomException("Este prestamo no soporta esta cantidad de cuotas", 403);
                 }
